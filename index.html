@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jalen Sanders | Creative Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050505;
+            --card-bg: #0d0d0d;
+            --text: #f0f0f0;
+            --red: #E63946;
+            --yellow: #FFD60A;
+            --font-serif: 'Bodoni Moda', serif;
+            --font-sans: 'Inter', sans-serif;
+            --ease: cubic-bezier(0.25, 1, 0.5, 1);
+            --header-h: 70px;
+        }
+
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font-serif);
+            overflow-x: hidden;
+            cursor: none;
+            line-height: 1.6;
+        }
+        @media (hover: none) {
+            body { cursor: auto; }
+            .cursor-dot, .cursor-ring { display: none; }
+        }
+
+        /* --- CUSTOM CURSOR --- */
+        .cursor-dot {
+            position: fixed;
+            width: 8px; height: 8px;
+            background: var(--yellow);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.2s, height 0.2s, opacity 0.2s, background 0.2s;
+        }
+        .cursor-ring {
+            position: fixed;
+            width: 36px; height: 36px;
+            border: 1px solid rgba(255,214,10,0.5);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9998;
+            transform: translate(-50%, -50%);
+            transition: width 0.35s var(--ease), height 0.35s var(--ease), border-color 0.3s;
+        }
+        body.cursor-hover .cursor-dot { width: 0; height: 0; opacity: 0; }
+        body.cursor-hover .cursor-ring { width: 56px; height: 56px; border-color: var(--red); }
+
+        /* --- SCROLL PROGRESS --- */
+        .scroll-progress {
+            position: fixed;
+            top: 0; left: 0;
+            height: 2px;
+            background: var(--red);
+            z-index: 10000;
+            width: 0%;
+            transition: width 0.08s linear;
+        }
+
+        /* --- PAGE TRANSITION --- */
+        .page-transition {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 5000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.35s var(--ease);
+        }
+        .page-transition.active { opacity: 1; pointer-events: all; }
+
+        /* --- CAMERA FLASH --- */
+        @keyframes flash { 0%{opacity:0} 15%{opacity:0.7} 100%{opacity:0} }
+        body::before, body::after {
+            content: ''; position: fixed; z-index: 9997; pointer-events: none;
+            width: 100vmax; height: 100vmax;
+            background: radial-gradient(circle, rgba(255,255,255,1) 0%, rgba(255,255,255,0) 60%);
+            opacity: 0; animation: flash 1.5s ease-out 1 forwards;
+        }
+        body::before { top: -50vmax; left: -50vmax; }
+        body::after { bottom: -50vmax; right: -50vmax; animation-delay: 0.2s; }
+
+        /* --- HEADER --- */
+        .site-header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            height: var(--header-h);
+            z-index: 500;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            transition: background 0.4s var(--ease), border-color 0.4s;
+            border-bottom: 1px solid transparent;
+        }
+        .site-header.scrolled {
+            background: rgba(5,5,5,0.93);
+            backdrop-filter: blur(14px);
+            border-bottom-color: #1a1a1a;
+        }
+        .brand-logo {
+            font-family: var(--font-serif);
+            font-size: 1.9rem;
+            font-weight: 900;
+            font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            color: var(--text);
+            cursor: pointer;
+            transition: text-shadow 0.3s;
+        }
+        .brand-logo span { color: var(--yellow); }
+        .brand-logo:hover { text-shadow: 0 0 20px rgba(255,214,10,0.45); }
+
+        .header-right { display: flex; align-items: center; gap: 32px; }
+
+        .nav-link {
+            font-family: var(--font-serif);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-size: 1rem;
+            color: var(--yellow);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+            position: relative;
+        }
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -4px; left: 0;
+            width: 0; height: 1px; background: var(--red);
+            transition: width 0.3s var(--ease);
+        }
+        .nav-link:hover { color: var(--red); }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Hamburger */
+        .hamburger-btn {
+            background: none; border: none; cursor: pointer;
+            display: flex; flex-direction: column; gap: 5px; padding: 5px;
+            position: relative; z-index: 600;
+        }
+        .bar {
+            width: 32px; height: 2px;
+            background: var(--yellow);
+            transition: all 0.4s var(--ease);
+            transform-origin: center;
+        }
+        .hamburger-btn:hover .bar { background: var(--red); }
+        .hamburger-btn.open .bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger-btn.open .bar:nth-child(2) { opacity: 0; transform: scaleX(0); }
+        .hamburger-btn.open .bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* --- SIDEBAR --- */
+        .sidebar-overlay {
+            position: fixed; inset: 0;
+            background: rgba(0,0,0,0.65);
+            z-index: 550; opacity: 0; visibility: hidden;
+            backdrop-filter: blur(4px);
+            transition: all 0.4s var(--ease);
+        }
+        .sidebar-overlay.show { opacity: 1; visibility: visible; }
+
+        .sidebar {
+            position: fixed; top: 0; right: 0;
+            width: 300px; height: 100vh;
+            background: #070707;
+            border-left: 1px solid #1a1a1a;
+            z-index: 600;
+            display: flex; flex-direction: column; justify-content: center;
+            padding: 80px 48px;
+            gap: 4px;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .sidebar.show { transform: translateX(0); }
+
+        .sidebar-link {
+            font-family: var(--font-serif);
+            font-weight: 700; font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 1.5rem;
+            color: var(--yellow);
+            text-decoration: none; cursor: pointer;
+            padding: 16px 0;
+            border-bottom: 1px solid #1a1a1a;
+            display: flex; justify-content: space-between; align-items: center;
+            opacity: 0;
+            transform: translateX(24px);
+            transition: opacity 0.4s var(--ease), transform 0.4s var(--ease), color 0.3s, padding-left 0.3s;
+        }
+        .sidebar.show .sidebar-link { opacity: 1; transform: translateX(0); }
+        .sidebar.show .sidebar-link:nth-child(1) { transition-delay: 0.08s; }
+        .sidebar.show .sidebar-link:nth-child(2) { transition-delay: 0.14s; }
+        .sidebar.show .sidebar-link:nth-child(3) { transition-delay: 0.2s; }
+        .sidebar.show .sidebar-link:nth-child(4) { transition-delay: 0.26s; }
+        .sidebar-link:hover { color: var(--red); padding-left: 8px; }
+        .sidebar-arrow { opacity: 0; transition: opacity 0.2s; }
+        .sidebar-link:hover .sidebar-arrow { opacity: 1; }
+
+        /* --- HERO --- */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center;
+            padding: calc(var(--header-h) + 50px) 6% 70px;
+            gap: 60px;
+            position: relative;
+            background: radial-gradient(ellipse at 75% 50%, #1a0305 0%, var(--bg) 65%);
+            overflow: hidden;
+        }
+        .hero-text { flex: 1; max-width: 600px; z-index: 2; }
+
+        .hero-eyebrow {
+            font-family: var(--font-sans);
+            font-size: 0.8rem; font-weight: 500;
+            letter-spacing: 4px; text-transform: uppercase;
+            color: var(--red);
+            margin-bottom: 18px;
+            opacity: 0; transform: translateY(16px);
+            animation: heroIn 0.8s var(--ease) 0.3s forwards;
+        }
+        @keyframes heroIn { to { opacity: 1; transform: none; } }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(5rem, 9vw, 8.5rem);
+            font-weight: 900; font-style: italic;
+            text-transform: uppercase;
+            letter-spacing: -4px; line-height: 0.95;
+            color: #fff;
+            margin-bottom: 20px;
+            opacity: 0; transform: translateY(28px);
+            animation: heroIn 0.9s var(--ease) 0.42s forwards;
+        }
+
+        /* Name divider */
+        .hero-divider {
+            display: flex; align-items: center; gap: 14px;
+            margin-bottom: 22px;
+            opacity: 0; animation: heroIn 0.8s var(--ease) 0.58s forwards;
+        }
+        .hero-divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, #555); }
+        .hero-divider-line.right { background: linear-gradient(to left, transparent, #555); }
+        .hero-divider-center { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .hero-divider-dash { width: 18px; height: 1px; background: #555; }
+        .hero-divider-diamond { width: 7px; height: 7px; background: var(--red); transform: rotate(45deg); flex-shrink: 0; }
+        .hero-divider-diamond.sm { width: 4px; height: 4px; background: #666; }
+
+        .hero-bio {
+            font-family: var(--font-serif);
+            font-size: 1.05rem; color: var(--yellow);
+            line-height: 1.85; max-width: 540px;
+            margin-bottom: 28px;
+            opacity: 0; animation: heroIn 0.8s var(--ease) 0.68s forwards;
+        }
+
+        .hero-quotes {
+            display: flex; flex-direction: column; gap: 16px;
+            opacity: 0; animation: heroIn 0.8s var(--ease) 0.82s forwards;
+        }
+        .hero-quote {
+            font-family: var(--font-serif);
+            font-size: 0.95rem; color: var(--yellow);
+            line-height: 1.9;
+            border-left: 2px solid var(--red);
+            padding-left: 16px;
+            opacity: 0.85;
+        }
+        .hero-quote-attr {
+            font-family: var(--font-sans);
+            font-size: 0.72rem; letter-spacing: 2px;
+            text-transform: uppercase; color: #555;
+            margin-top: 8px;
+        }
+
+        .hero-image-wrap {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            opacity: 0; transform: translateX(36px);
+            animation: heroIn 1s var(--ease) 0.5s forwards;
+        }
+        .hero-image-wrap .hero-img {
+            width: 400px;
+            max-width: 100%;
+            aspect-ratio: 3/4;
+            object-fit: cover; display: block;
+            position: relative; z-index: 1;
+            transition: transform 0.6s var(--ease);
+        }
+        .hero-image-wrap::before {
+            content: ''; position: absolute;
+            top: -1px; bottom: -1px;
+            left: calc(50% - 201px); right: calc(50% - 201px);
+            border: 1px solid #222;
+            z-index: 0; transition: border-color 0.4s;
+            pointer-events: none;
+        }
+        .hero-image-wrap:hover::before { border-color: var(--red); }
+        .hero-img {
+            width: 100%; aspect-ratio: 3/4;
+            object-fit: cover; display: block;
+            position: relative; z-index: 1;
+            transition: transform 0.6s var(--ease);
+        }
+        .hero-image-wrap::after {
+            content: 'LA / OC';
+            position: absolute; bottom: -12px; right: calc(50% - 212px);
+            background: var(--red); color: #fff;
+            font-family: var(--font-sans);
+            font-size: 0.6rem; font-weight: 500;
+            letter-spacing: 3px; text-transform: uppercase;
+            padding: 8px 14px; z-index: 2;
+        }
+
+        /* --- STATS STRIP --- */
+        .stats-strip {
+            padding: 28px 6%;
+            border-top: 1px solid #111; border-bottom: 1px solid #111;
+            display: flex; justify-content: center; gap: 70px;
+            flex-wrap: wrap; background: #070707;
+        }
+        .stat-item { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        .stat-num {
+            font-family: var(--font-serif);
+            font-size: 2rem; font-weight: 900; font-style: italic;
+            color: var(--yellow); line-height: 1;
+        }
+        .stat-label {
+            font-family: var(--font-sans);
+            font-size: 0.58rem; font-weight: 500;
+            letter-spacing: 3px; text-transform: uppercase; color: #555;
+        }
+
+        /* --- GALLERY HEADING --- */
+        .gallery-heading {
+            display: flex; align-items: center; gap: 20px;
+            padding: 60px 6% 0;
+        }
+        .gallery-heading-line {
+            flex: 1; height: 1px;
+            background: linear-gradient(to right, transparent, #333);
+        }
+        .gallery-heading-line:last-child {
+            background: linear-gradient(to left, transparent, #333);
+        }
+        .gallery-heading-title {
+            font-family: var(--font-serif);
+            font-size: 1rem; font-weight: 700;
+            letter-spacing: 6px; text-transform: uppercase;
+            color: #c0392b;
+            flex-shrink: 0;
+        }
+
+        /* --- FILTER NAV --- */
+        .filter-nav {
+            position: sticky;
+            top: var(--header-h);
+            z-index: 100;
+            background: rgba(5,5,5,0.97);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid #111;
+            padding: 0 6%;
+            display: flex; align-items: center;
+            overflow-x: auto;
+        }
+        .filter-nav::-webkit-scrollbar { display: none; }
+
+        .filter-btn {
+            background: none; border: none; border-bottom: 2px solid transparent;
+            font-family: var(--font-sans);
+            font-size: 0.68rem; font-weight: 500;
+            letter-spacing: 2px; text-transform: uppercase;
+            color: #555;
+            padding: 20px 20px;
+            cursor: pointer;
+            transition: color 0.3s, border-color 0.3s;
+            white-space: nowrap;
+        }
+        .filter-btn:hover { color: var(--text); }
+        .filter-btn.active { color: var(--text); border-bottom-color: var(--red); }
+        .filter-btn[data-filter="modeling"] {
+            color: var(--yellow);
+            border: 1px solid rgba(255,214,10,0.25);
+            border-radius: 2px;
+            margin-left: auto;
+            padding: 9px 16px;
+        }
+        .filter-btn[data-filter="modeling"]:hover,
+        .filter-btn[data-filter="modeling"].active {
+            background: var(--yellow); color: var(--bg); border-color: var(--yellow);
+        }
+        .filter-btn[data-filter="modeling"].active { border-bottom: 1px solid var(--yellow); }
+
+        /* --- GALLERY META BAR --- */
+        .gallery-meta {
+            padding: 18px 6%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .gallery-count {
+            font-family: var(--font-sans);
+            font-size: 0.62rem; font-weight: 500;
+            letter-spacing: 3px; text-transform: uppercase; color: #444;
+        }
+        .camera-info {
+            font-family: var(--font-sans);
+            font-size: 0.62rem; letter-spacing: 1px; color: #2e2e2e; font-style: italic;
+        }
+
+        /* --- GALLERY GRID --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0;
+            padding: 0 6% 100px;
+        }
+        .gallery-item {
+            position: relative; overflow: hidden;
+            background: var(--card-bg);
+            cursor: pointer;
+            aspect-ratio: 3/4;
+            opacity: 0; transform: translateY(22px);
+            transition: opacity 0.55s var(--ease), transform 0.55s var(--ease);
+            box-shadow: inset 0 0 0 1px transparent;
+        }
+        .gallery-item.revealed { opacity: 1; transform: translateY(0); }
+        /* Row stagger — subtle portrait-only variation, no black gaps */
+        .gallery-item:nth-child(12n+1),
+        .gallery-item:nth-child(12n+2),
+        .gallery-item:nth-child(12n+3)  { aspect-ratio: 2/3; }
+        .gallery-item:nth-child(12n+10),
+        .gallery-item:nth-child(12n+11),
+        .gallery-item:nth-child(12n+12) { aspect-ratio: 4/5; }
+
+        .gallery-item img {
+            width: 100%; height: 100%;
+            object-fit: cover; display: block;
+            transition: transform 0.7s var(--ease);
+        }
+        .gallery-item:hover { box-shadow: inset 0 0 0 1px #1e1e1e; }
+        .gallery-item:hover img { transform: scale(1.06); }
+
+        .item-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.88) 0%, rgba(0,0,0,0.08) 50%, transparent 100%);
+            display: flex; flex-direction: column; justify-content: flex-end;
+            padding: 20px;
+            opacity: 0; transition: opacity 0.38s var(--ease);
+        }
+        .gallery-item:hover .item-overlay { opacity: 1; }
+
+        .overlay-view {
+            font-family: var(--font-sans);
+            font-size: 0.58rem; font-weight: 500;
+            letter-spacing: 4px; text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+            margin-bottom: 5px;
+            transform: translateY(8px); transition: transform 0.38s var(--ease);
+        }
+        .gallery-item:hover .overlay-view { transform: translateY(0); }
+
+        .item-category {
+            font-family: var(--font-serif);
+            font-size: 1rem; font-weight: 700;
+            color: var(--yellow);
+            transform: translateY(8px);
+            transition: transform 0.38s var(--ease) 0.04s;
+        }
+        .gallery-item:hover .item-category { transform: translateY(0); }
+        .item-camera {
+            font-family: var(--font-sans);
+            font-size: 0.6rem; font-weight: 400;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            color: rgba(255,255,255,0.45);
+            margin-top: 3px;
+            transform: translateY(8px);
+            transition: transform 0.38s var(--ease) 0.08s;
+        }
+        .gallery-item:hover .item-camera { transform: translateY(0); }
+        .gallery-item[data-category="community"]:hover { border-color: rgba(230,57,70,0.3); }
+        .gallery-item.hide { display: none; }
+
+        /* --- MODELING BIO --- */
+        .modeling-bio {
+            display: none; text-align: center;
+            max-width: 560px; margin: 40px auto;
+            padding: 0 20px;
+            animation: fadeUp 0.7s var(--ease) forwards;
+        }
+        @keyframes fadeUp { from{opacity:0;transform:translateY(18px)} to{opacity:1;transform:none} }
+        .modeling-bio h2, .modeling-bio p {
+            font-family: var(--font-sans);
+            font-size: 0.82rem; font-weight: 400;
+            color: var(--yellow);
+            text-transform: uppercase; letter-spacing: 2px; line-height: 1.9;
+        }
+        .modeling-bio h2 { margin-bottom: 10px; }
+
+        /* --- MODELING SUB-NAV --- */
+        .modeling-subnav {
+            display: none;
+            justify-content: center;
+            gap: 0;
+            margin: 30px auto 0;
+            max-width: 400px;
+            border: 1px solid #222;
+        }
+        .modeling-subnav-btn {
+            flex: 1; background: none; border: none;
+            font-family: var(--font-sans);
+            font-size: 0.62rem; font-weight: 500;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: #555; padding: 14px 10px;
+            cursor: pointer; transition: color 0.3s, background 0.3s;
+            border-right: 1px solid #222;
+        }
+        .modeling-subnav-btn:last-child { border-right: none; }
+        .modeling-subnav-btn:hover { color: var(--text); }
+        .modeling-subnav-btn.active { color: var(--yellow); background: rgba(255,214,10,0.06); }
+
+        /* --- DIGITALS GRID (placeholder) --- */
+        .digitals-section {
+            display: none;
+            max-width: 860px;
+            margin: 40px auto 80px;
+            animation: fadeUp 0.6s var(--ease) forwards;
+        }
+        .digitals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3px;
+        }
+        .digital-placeholder {
+            aspect-ratio: 3/4;
+            background: #0d0d0d;
+            border: 1px dashed #222;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            gap: 10px; color: #2e2e2e;
+            transition: border-color 0.3s, color 0.3s;
+            cursor: default;
+        }
+        .digital-placeholder:hover { border-color: #444; color: #444; }
+        .digital-placeholder-icon { font-size: 1.6rem; opacity: 0.4; }
+        .digital-placeholder-label {
+            font-family: var(--font-sans);
+            font-size: 0.55rem; letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        @media (max-width: 600px) { .digitals-grid { grid-template-columns: repeat(2, 1fr); } }
+
+        /* --- CAROUSEL --- */
+        .modeling-carousel {
+            display: none;
+            position: relative; max-width: 400px;
+            margin: 0 auto 80px; aspect-ratio: 3/4;
+            animation: fadeUp 0.7s var(--ease) forwards;
+        }
+        .carousel-track { width: 100%; height: 100%; position: relative; overflow: hidden; border: 1px solid #1e1e1e; }
+        .carousel-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.55s var(--ease); pointer-events: none; }
+        .carousel-slide.active { opacity: 1; pointer-events: auto; z-index: 1; }
+        .carousel-slide img { width: 100%; height: 100%; object-fit: cover; }
+
+        .carousel-btn {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            background: rgba(0,0,0,0.6); color: var(--yellow);
+            border: 1px solid rgba(255,214,10,0.2);
+            width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem; cursor: pointer; z-index: 10;
+            transition: background 0.3s, border-color 0.3s, color 0.3s;
+        }
+        .carousel-btn:hover { background: var(--red); border-color: var(--red); color: #fff; }
+        .prev-btn { left: -54px; }
+        .next-btn { right: -54px; }
+
+        .carousel-counter {
+            text-align: center; margin-top: 14px;
+            font-family: var(--font-sans);
+            font-size: 0.62rem; letter-spacing: 3px;
+            color: #444; text-transform: uppercase;
+        }
+        .carousel-counter span { color: var(--yellow); }
+
+        /* --- PAGE VIEWS --- */
+        .page-view {
+            display: none; min-height: 100vh;
+            padding: calc(var(--header-h) + 80px) 6% 100px;
+        }
+        @keyframes pageIn { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:none} }
+        .page-view.visible { animation: pageIn 0.6s var(--ease) forwards; }
+        .page-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.8rem, 5vw, 4.5rem);
+            font-style: italic; font-weight: 900;
+            color: var(--yellow); margin-bottom: 8px; text-align: center;
+        }
+        .page-subtitle {
+            font-family: var(--font-sans);
+            font-size: 0.65rem; letter-spacing: 4px;
+            text-transform: uppercase; color: #444;
+            text-align: center; margin-bottom: 60px;
+        }
+        .canva-embed-wrapper { margin: 0 -6%; padding: 0; }
+        .canva-embed {
+            display: block; width: 100%; height: calc(100vh - var(--header-h) - 140px);
+            min-height: 700px;
+            border: 1px solid #1a1a1a; background: var(--card-bg);
+        }
+        .canva-placeholder-msg {
+            margin-top: 16px; font-family: var(--font-sans);
+            font-size: 0.75rem; color: #333; font-style: italic; text-align: center;
+        }
+
+        /* --- LIGHTBOX --- */
+        .lightbox {
+            display: none; position: fixed; inset: 0; z-index: 3000;
+            background: rgba(0,0,0,0.97);
+            justify-content: center; align-items: center;
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .lightbox.show { display: flex; opacity: 1; }
+        .lightbox-content {
+            max-width: 90vw; max-height: 90vh; object-fit: contain;
+            border: 1px solid #1a1a1a;
+            transform: scale(0.93); transition: transform 0.4s var(--ease);
+        }
+        .lightbox.show .lightbox-content { transform: scale(1); }
+        .lightbox-close {
+            position: absolute; top: 24px; right: 32px;
+            color: #fff; font-size: 2rem; cursor: pointer;
+            font-family: var(--font-sans); font-weight: 200;
+            transition: color 0.2s; line-height: 1; z-index: 1;
+        }
+        .lightbox-close:hover { color: var(--red); }
+        .lightbox-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            color: rgba(255,255,255,0.35); font-size: 2rem; cursor: pointer;
+            padding: 20px; transition: color 0.2s;
+            font-family: var(--font-sans); user-select: none;
+        }
+        .lightbox-nav:hover { color: #fff; }
+        .lightbox-prev { left: 10px; }
+        .lightbox-next { right: 10px; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--bg); border-top: 1px solid #111;
+            padding: 80px 6% 40px;
+        }
+        .footer-grid {
+            display: grid; grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 60px; margin-bottom: 60px;
+        }
+        .footer-col-title {
+            font-family: var(--font-sans);
+            font-size: 0.58rem; font-weight: 500;
+            letter-spacing: 3px; text-transform: uppercase;
+            color: #3a3a3a; margin-bottom: 20px;
+        }
+        .footer-brand {
+            font-family: var(--font-serif);
+            font-size: 1.6rem; font-weight: 900;
+            font-style: italic; text-transform: uppercase;
+            letter-spacing: -1px; margin-bottom: 12px;
+        }
+        .footer-brand span { color: var(--yellow); }
+        .footer-tagline {
+            font-family: var(--font-sans);
+            font-size: 0.75rem; color: #3a3a3a; line-height: 1.8;
+        }
+        .footer-link {
+            display: block; font-family: var(--font-serif);
+            font-style: italic; font-size: 0.88rem;
+            color: var(--yellow); text-decoration: none;
+            margin-bottom: 12px; transition: color 0.2s;
+        }
+        .footer-link:hover { color: var(--red); }
+        .footer-bottom {
+            border-top: 1px solid #111; padding-top: 28px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .footer-copy {
+            font-family: var(--font-sans);
+            font-size: 0.6rem; letter-spacing: 2px;
+            color: #2e2e2e; text-transform: uppercase;
+        }
+        .footer-copy span { color: var(--red); }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 900px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .hero { flex-direction: column-reverse; gap: 40px; padding-top: calc(var(--header-h) + 30px); }
+            .hero-image-wrap { flex: none; width: 100%; max-width: 380px; margin: 0 auto; }
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+        }
+        @media (max-width: 600px) {
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); padding: 0 0 60px; gap: 0; }
+            .hero h1 { font-size: 3.5rem; }
+            .stats-strip { gap: 28px; }
+            .filter-btn { padding: 16px 12px; }
+            .prev-btn { left: 8px; } .next-btn { right: 8px; }
+            .footer-bottom { flex-direction: column; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+    <div class="scroll-progress" id="scroll-progress"></div>
+    <div class="page-transition" id="page-transition"></div>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- HEADER -->
+    <header class="site-header" id="site-header">
+        <div class="brand-logo" id="brand-logo">Sandman <span>Collective</span></div>
+        <div class="header-right">
+            <a class="nav-link" id="link-contact">Contact</a>
+            <button class="hamburger-btn" id="hamburger-btn">
+                <div class="bar"></div>
+                <div class="bar"></div>
+                <div class="bar"></div>
+            </button>
+        </div>
+    </header>
+
+    <!-- SIDEBAR -->
+    <nav class="sidebar" id="sidebar">
+        <a class="sidebar-link" id="link-home">Home <span class="sidebar-arrow">→</span></a>
+        <a class="sidebar-link" id="link-photos">Gallery <span class="sidebar-arrow">→</span></a>
+        <a class="sidebar-link" id="link-portfolio">UGC Portfolio <span class="sidebar-arrow">→</span></a>
+        <a class="sidebar-link" id="link-apparel">Kazuo <span class="sidebar-arrow">→</span></a>
+    </nav>
+
+    <!-- HOME VIEW -->
+    <div id="home-view">
+
+        <!-- HERO -->
+        <section class="hero">
+            <div class="hero-text">
+                <p class="hero-eyebrow">Photographer · Model · Content Creator</p>
+                <h1>Jalen<br>Sanders</h1>
+                <div class="hero-divider">
+                    <div class="hero-divider-line"></div>
+                    <div class="hero-divider-center">
+                        <div class="hero-divider-diamond sm"></div>
+                        <div class="hero-divider-dash"></div>
+                        <div class="hero-divider-diamond"></div>
+                        <div class="hero-divider-dash"></div>
+                        <div class="hero-divider-diamond sm"></div>
+                    </div>
+                    <div class="hero-divider-line right"></div>
+                </div>
+                <p class="hero-bio">
+                    Photographer/ Model / Lifestyle and fashion content creator. Follow as I showcase my vast creative outlets, and get a unique perspective of the Art that this world has to offer!
+                </p>
+                <div class="hero-quotes">
+                    <div class="hero-quote">
+                        "Everything that we experience every day leaves a long-lasting impression"
+                        <div class="hero-quote-attr">— Pharrell Williams</div>
+                    </div>
+                    <div class="hero-quote">
+                        "If you do not have <strong><em>Ambition</em></strong> for it, don't bother starting.
+                        <br>&nbsp;&nbsp;&nbsp;&nbsp;If you do not have <strong><em>Dedication</em></strong> for it, don't bother staying.
+                        <br>&nbsp;&nbsp;&nbsp;&nbsp;If you don't have <strong><em>Satisfaction</em></strong> for it, don't bother leaving."
+                        <div class="hero-quote-attr">— Jalen Sanders</div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-image-wrap">
+                <img src="model5.jpg" alt="Jalen Sanders" class="hero-img" id="hero-img">
+            </div>
+        </section>
+
+        <!-- STATS STRIP -->
+        <div class="stats-strip">
+            <div class="stat-item"><span class="stat-num">15</span><span class="stat-label">Community</span></div>
+            <div class="stat-item"><span class="stat-num">21</span><span class="stat-label">Scenic</span></div>
+            <div class="stat-item"><span class="stat-num">11</span><span class="stat-label">Life</span></div>
+            <div class="stat-item"><span class="stat-num">15</span><span class="stat-label">Misc</span></div>
+            <div class="stat-item"><span class="stat-num">10</span><span class="stat-label">Modeling</span></div>
+        </div>
+
+        <!-- GALLERY SECTION -->
+        <section class="gallery-section" id="gallery-section">
+            <div class="gallery-heading">
+                <span class="gallery-heading-line"></span>
+                <h2 class="gallery-heading-title">Gallery</h2>
+                <span class="gallery-heading-line"></span>
+            </div>
+            <nav class="filter-nav">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="community">Community</button>
+                <button class="filter-btn" data-filter="scenic">Scenic</button>
+                <button class="filter-btn" data-filter="life">Life</button>
+                <button class="filter-btn" data-filter="misc">Misc</button>
+                <button class="filter-btn" data-filter="modeling">Modeling Digitals</button>
+            </nav>
+
+            <div class="gallery-meta" id="gallery-meta">
+                <span class="gallery-count" id="gallery-count">61 photos</span>
+                <span class="camera-info">FujiFilm HS30exr Finepix</span>
+            </div>
+
+            <div id="modeling-bio" class="modeling-bio">
+                <h2>Hello, I am a Freelance Model based in the Los Angeles/ Orange County area.</h2>
+                <p>I am currently available for freelance bookings & seeking agency representation.</p>
+            </div>
+
+            <!-- MODELING SUB-NAV -->
+            <div class="modeling-subnav" id="modeling-subnav">
+                <button class="modeling-subnav-btn active" data-msub="work">Modeling Work</button>
+                <button class="modeling-subnav-btn" data-msub="digitals">Digitals</button>
+            </div>
+
+            <!-- MODELING WORK (carousel) -->
+            <div id="modeling-carousel" class="modeling-carousel">
+                <div class="carousel-track">
+                    <div class="carousel-slide active"><img src="model1.jpg" alt="Model 1"></div>
+                    <div class="carousel-slide"><img src="model2.jpg" alt="Model 2"></div>
+                    <div class="carousel-slide"><img src="model3.jpg" alt="Model 3"></div>
+                    <div class="carousel-slide"><img src="model4.jpg" alt="Model 4"></div>
+                    <div class="carousel-slide"><img src="model5.jpg" alt="Model 5"></div>
+                    <div class="carousel-slide"><img src="model6.jpeg" alt="Model 6"></div>
+                    <div class="carousel-slide"><img src="model7.jpeg" alt="Model 7"></div>
+                    <div class="carousel-slide"><img src="model8.jpg" alt="Model 8"></div>
+                    <div class="carousel-slide"><img src="model9.jpg" alt="Model 9"></div>
+                    <div class="carousel-slide"><img src="model10.jpg" alt="Model 10"></div>
+                </div>
+                <button class="carousel-btn prev-btn" id="prev-btn">&#10094;</button>
+                <button class="carousel-btn next-btn" id="next-btn">&#10095;</button>
+                <div class="carousel-counter"><span id="slide-current">1</span> / <span>10</span></div>
+            </div>
+
+            <!-- DIGITALS SECTION (placeholder) -->
+            <div id="digitals-section" class="digitals-section">
+                <div class="digitals-grid">
+                    <div class="digital-placeholder"><div class="digital-placeholder-icon">＋</div><div class="digital-placeholder-label">Coming Soon</div></div>
+                    <div class="digital-placeholder"><div class="digital-placeholder-icon">＋</div><div class="digital-placeholder-label">Coming Soon</div></div>
+                    <div class="digital-placeholder"><div class="digital-placeholder-icon">＋</div><div class="digital-placeholder-label">Coming Soon</div></div>
+                    <div class="digital-placeholder"><div class="digital-placeholder-icon">＋</div><div class="digital-placeholder-label">Coming Soon</div></div>
+                    <div class="digital-placeholder"><div class="digital-placeholder-icon">＋</div><div class="digital-placeholder-label">Coming Soon</div></div>
+                    <div class="digital-placeholder"><div class="digital-placeholder-icon">＋</div><div class="digital-placeholder-label">Coming Soon</div></div>
+                </div>
+            </div>
+
+            <div class="gallery-grid" id="gallery">
+                <!-- COMMUNITY (15) -->
+                <div class="gallery-item" data-category="community"><img src="comm1.jpg" alt="Community 1"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 16, 2024 · Sumida, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm2.jpg" alt="Community 2"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 16, 2024 · Shibuya, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm3.jpg" alt="Community 3"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">May 14, 2024 · Los Angeles, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm4.jpg" alt="Community 4"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Nov 3, 2025 · Los Angeles, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm5.jpg" alt="Community 5"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Nov 3, 2025 · Los Angeles, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm6.jpg" alt="Community 6"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Nov 3, 2025 · Los Angeles, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm7.jpg" alt="Community 7"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 13, 2025 · Borrego Springs, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm8.jpg" alt="Community 8"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Feb 21, 2026 · Palm Springs, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm9.jpg" alt="Community 9"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 9, 2026 · Osaka, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm10.jpg" alt="Community 10"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 9, 2026 · Osaka, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm12.jpg" alt="Community 12"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 9, 2026 · Osaka, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm13.jpg" alt="Community 13"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 16, 2026 · Nara, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm14.jpg" alt="Community 14"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 16, 2026 · Nara, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="community"><img src="comm15.jpg" alt="Community 15"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 18, 2026 · Kyoto, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <!-- SCENIC (21) -->
+                <div class="gallery-item" data-category="scenic"><img src="scenic1.jpg" alt="Scenic 1"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 18, 2024 · Tokyo, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic2.jpg" alt="Scenic 2"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Feb 21, 2026 · Palm Springs, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic3.jpg" alt="Scenic 3"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">May 14, 2023 · Los Angeles, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic4.jpg" alt="Scenic 4"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">May 14, 2023 · Los Angeles, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic5.jpg" alt="Scenic 5"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 13, 2025 · Borrego Springs, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic6.jpg" alt="Scenic 6"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Feb 21, 2026 · Palm Springs, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic7.jpg" alt="Scenic 7"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 20, 2026 · Yosemite, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic8.jpg" alt="Scenic 8"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 13, 2025 · Borrego Springs, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic9.jpg" alt="Scenic 9"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 13, 2025 · Borrego Springs, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic10.jpg" alt="Scenic 10"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 13, 2025 · Borrego Springs, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic11.jpg" alt="Scenic 11"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 20, 2026 · Yosemite, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic12.jpg" alt="Scenic 12"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 21, 2026 · Yosemite, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic13.jpg" alt="Scenic 13"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 21, 2026 · Yosemite, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic14.jpg" alt="Scenic 14"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 22, 2026 · Yosemite, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic15.jpg" alt="Scenic 15"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 22, 2026 · Yosemite, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic16.jpg" alt="Scenic 16"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 18, 2026 · Kyoto, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic17.jpg" alt="Scenic 17"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 9, 2026 · Osaka, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic18.jpg" alt="Scenic 18"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 18, 2026 · Kyoto, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic19.jpg" alt="Scenic 19"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 16, 2026 · Nara, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic20.jpg" alt="Scenic 20"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 16, 2026 · Nara, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="scenic"><img src="scenic21.jpg" alt="Scenic 21"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 18, 2026 · Kyoto, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <!-- LIFE (11) -->
+                <div class="gallery-item" data-category="life"><img src="life1.jpg" alt="Life 1"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 18, 2024 · Tokyo, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="life"><img src="life2.jpg" alt="Life 2"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 18, 2024 · Tokyo, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="life"><img src="life3.jpg" alt="Life 3"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 9, 2026 · Irvine, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="life"><img src="life4.jpg" alt="Life 4"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 9, 2026 · Irvine, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="life"><img src="life5.jpg" alt="Life 5"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Feb 21, 2026 · Palm Springs, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="life"><img src="life6.jpg" alt="Life 6"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 20, 2026 · Yosemite, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="life"><img src="life7.jpg" alt="Life 7"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 22, 2026 · Yosemite, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="life"><img src="life8.jpg" alt="Life 8"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 20, 2026 · Yosemite, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="life"><img src="life9.jpg" alt="Life 9"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">May 23, 2026 · San Francisco, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="life"><img src="life10.jpg" alt="Life 10"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 9, 2026 · Osaka, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="life"><img src="life11.jpg" alt="Life 11"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 16, 2026 · Nara, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <!-- MISC (15) -->
+                <div class="gallery-item" data-category="misc"><img src="misc1.jpg" alt="Misc 1"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Oct 25, 2025 · Santa Paula, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc2.jpg" alt="Misc 2"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Jul 19, 2025 · Orange County, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc3.jpg" alt="Misc 3"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Jul 19, 2025 · Orange County, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc4.jpg" alt="Misc 4"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Jul 30, 2025 · Los Angeles, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc5.jpg" alt="Misc 5"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Jul 30, 2025 · Los Angeles, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc6.jpg" alt="Misc 6"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Jul 30, 2025 · Los Angeles, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc7.jpg" alt="Misc 7"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Jul 30, 2025 · Los Angeles, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc8.jpg" alt="Misc 8"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 21, 2026 · Yosemite, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc9.jpg" alt="Misc 9"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Mar 22, 2026 · Yosemite, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc10.jpg" alt="Misc 10"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">May 23, 2026 · San Francisco, CA</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc11.jpg" alt="Misc 11"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 9, 2026 · Osaka, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc12.jpg" alt="Misc 12"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 16, 2026 · Nara, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc13.jpg" alt="Misc 13"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 18, 2026 · Kyoto, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc14.jpg" alt="Misc 14"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 18, 2026 · Kyoto, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+                <div class="gallery-item" data-category="misc"><img src="misc15.jpg" alt="Misc 15"><div class="item-overlay"><div class="overlay-view">Open</div><div class="item-category">Dec 18, 2026 · Kyoto, Japan</div><div class="item-camera">Fujifilm FinePix HS30EXR</div></div></div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer id="footer">
+            <div class="footer-grid">
+                <div>
+                    <div class="footer-brand">Sandman <span>Collective</span></div>
+                    <p class="footer-tagline">Photographer · Model · Lifestyle & Fashion Content Creator.<br>Based in Los Angeles / Orange County.</p>
+                </div>
+                <div>
+                    <p class="footer-col-title">Contact</p>
+                    <a href="mailto:jalenksanders@gmail.com" class="footer-link">jalenksanders@gmail.com</a>
+                    <a href="mailto:sandmancollective03@gmail.com" class="footer-link">sandmancollective03@gmail.com</a>
+                </div>
+                <div>
+                    <p class="footer-col-title">Social</p>
+                    <a href="https://instagram.com/ja1ensanders" class="footer-link" target="_blank">Instagram — @ja1ensanders</a>
+                    <a href="https://www.tiktok.com/@sandmannjr" class="footer-link" target="_blank">TikTok — @sandmannjr</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="footer-copy">&copy; 2024 Jalen Sanders. All rights reserved.</p>
+                <p class="footer-copy">Designed with <span>♥</span></p>
+            </div>
+        </footer>
+
+    </div><!-- END HOME VIEW -->
+
+    <!-- UGC PORTFOLIO VIEW -->
+    <div id="portfolio-view" class="page-view">
+        <h1 class="page-title">Portfolio</h1>
+        <p class="page-subtitle">UGC & Creative Work</p>
+        <div class="canva-embed-wrapper">
+            <iframe class="canva-embed" src="https://www.canva.com/design/DAHJlLLnx4Y/gmnIihuqfmr5yBRWUOAJ_Q/view?embed" frameborder="0" allowfullscreen allow="fullscreen"></iframe>
+        </div>
+    </div>
+
+    <!-- KAZUO VIEW -->
+    <div id="apparel-view" class="page-view">
+        <h1 class="page-title">Kazuo</h1>
+        <p class="page-subtitle">Coming Soon</p>
+    </div>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <span class="lightbox-nav lightbox-prev">&#10094;</span>
+        <img class="lightbox-content" id="lightbox-img" src="" alt="Full View">
+        <span class="lightbox-nav lightbox-next">&#10095;</span>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+
+        // --- CUSTOM CURSOR ---
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorRing = document.getElementById('cursor-ring');
+        let ringX = 0, ringY = 0, mouseX = 0, mouseY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+        });
+        (function animateRing() {
+            ringX += (mouseX - ringX) * 0.12;
+            ringY += (mouseY - ringY) * 0.12;
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+            requestAnimationFrame(animateRing);
+        })();
+        document.querySelectorAll('a, button, .gallery-item, .brand-logo, .sidebar-link').forEach(el => {
+            el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+            el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+        });
+
+        // --- SCROLL PROGRESS ---
+        const progressBar = document.getElementById('scroll-progress');
+        window.addEventListener('scroll', () => {
+            const pct = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            progressBar.style.width = pct + '%';
+        }, { passive: true });
+
+        // --- HEADER SCROLL ---
+        const header = document.getElementById('site-header');
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 50);
+        }, { passive: true });
+
+        // --- HERO PARALLAX ---
+        const heroImg = document.getElementById('hero-img');
+        document.addEventListener('mousemove', (e) => {
+            if (document.getElementById('home-view').style.display === 'none') return;
+            const x = (window.innerWidth / 2 - e.clientX) / 50;
+            const y = (window.innerHeight / 2 - e.clientY) / 50;
+            heroImg.style.transform = `translate(${x * 0.4}px, ${y * 0.4}px)`;
+        });
+
+        // --- PAGE NAVIGATION ---
+        const homeView = document.getElementById('home-view');
+        const portfolioView = document.getElementById('portfolio-view');
+        const apparelView = document.getElementById('apparel-view');
+        const pageTransition = document.getElementById('page-transition');
+
+        function showPage(pageId) {
+            pageTransition.classList.add('active');
+            setTimeout(() => {
+                homeView.style.display = 'none';
+                portfolioView.style.display = 'none';
+                apparelView.style.display = 'none';
+                const target = document.getElementById(pageId);
+                target.style.display = 'block';
+                target.classList.add('visible');
+                window.scrollTo(0, 0);
+                closeSidebar();
+                setTimeout(() => pageTransition.classList.remove('active'), 50);
+            }, 320);
+        }
+
+        // --- SIDEBAR ---
+        const hamburgerBtn = document.getElementById('hamburger-btn');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebar-overlay');
+
+        function openSidebar() {
+            sidebar.classList.add('show');
+            sidebarOverlay.classList.add('show');
+            hamburgerBtn.classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeSidebar() {
+            sidebar.classList.remove('show');
+            sidebarOverlay.classList.remove('show');
+            hamburgerBtn.classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        hamburgerBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            sidebar.classList.contains('show') ? closeSidebar() : openSidebar();
+        });
+        sidebarOverlay.addEventListener('click', closeSidebar);
+        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSidebar(); });
+
+        document.getElementById('brand-logo').addEventListener('click', () => showPage('home-view'));
+        document.getElementById('link-home').addEventListener('click', () => showPage('home-view'));
+        document.getElementById('link-portfolio').addEventListener('click', () => showPage('portfolio-view'));
+        document.getElementById('link-apparel').addEventListener('click', () => showPage('apparel-view'));
+        document.getElementById('link-contact').addEventListener('click', () => {
+            if (homeView.style.display === 'none') showPage('home-view');
+            setTimeout(() => document.getElementById('footer').scrollIntoView({ behavior: 'smooth' }), 400);
+            closeSidebar();
+        });
+        document.getElementById('link-photos').addEventListener('click', () => {
+            if (homeView.style.display === 'none') showPage('home-view');
+            setTimeout(() => document.getElementById('gallery-section').scrollIntoView({ behavior: 'smooth' }), 400);
+            closeSidebar();
+        });
+
+        // --- SCROLL REVEAL ---
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = (parseInt(entry.target.dataset.idx) % 3) * 75;
+                    setTimeout(() => entry.target.classList.add('revealed'), delay);
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll('.gallery-item').forEach((item, i) => {
+            item.dataset.idx = i;
+            revealObserver.observe(item);
+        });
+
+        // --- GALLERY FILTERING ---
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const galleryGrid = document.getElementById('gallery');
+        const modelingBio = document.getElementById('modeling-bio');
+        const modelingCarousel = document.getElementById('modeling-carousel');
+        const modelingSubnav = document.getElementById('modeling-subnav');
+        const digitalsSection = document.getElementById('digitals-section');
+        const galleryMeta = document.getElementById('gallery-meta');
+        const galleryCount = document.getElementById('gallery-count');
+
+        // Sub-nav logic
+        let activeSubTab = 'work';
+        function showModelingSubTab(tab) {
+            activeSubTab = tab;
+            modelingCarousel.style.display = tab === 'work' ? 'block' : 'none';
+            digitalsSection.style.display = tab === 'digitals' ? 'block' : 'none';
+            document.querySelectorAll('.modeling-subnav-btn').forEach(b => {
+                b.classList.toggle('active', b.dataset.msub === tab);
+            });
+        }
+        document.querySelectorAll('.modeling-subnav-btn').forEach(btn => {
+            btn.addEventListener('click', () => showModelingSubTab(btn.dataset.msub));
+        });
+
+        function applyFilter(filterValue) {
+            const isModeling = filterValue === 'modeling';
+            modelingBio.style.display = isModeling ? 'block' : 'none';
+            modelingSubnav.style.display = isModeling ? 'flex' : 'none';
+            galleryGrid.style.display = isModeling ? 'none' : 'grid';
+            galleryMeta.style.display = isModeling ? 'none' : 'flex';
+            if (isModeling) {
+                showModelingSubTab(activeSubTab);
+            } else {
+                modelingCarousel.style.display = 'none';
+                digitalsSection.style.display = 'none';
+            }
+
+            let count = 0;
+            galleryItems.forEach(item => {
+                const show = filterValue === 'all' || item.getAttribute('data-category') === filterValue;
+                item.classList.toggle('hide', !show);
+                if (show) {
+                    count++;
+                    item.classList.remove('revealed');
+                    setTimeout(() => revealObserver.observe(item), 80);
+                }
+            });
+            if (!isModeling) galleryCount.textContent = `${count} photo${count !== 1 ? 's' : ''}`;
+        }
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                applyFilter(btn.getAttribute('data-filter'));
+            });
+        });
+        applyFilter('all');
+
+        // --- CAROUSEL ---
+        const slides = document.querySelectorAll('.carousel-slide');
+        const slideCurrentEl = document.getElementById('slide-current');
+        let currentSlide = 0;
+
+        function showSlide(idx) {
+            slides.forEach(s => s.classList.remove('active'));
+            if (idx >= slides.length) currentSlide = 0;
+            if (idx < 0) currentSlide = slides.length - 1;
+            slides[currentSlide].classList.add('active');
+            if (slideCurrentEl) slideCurrentEl.textContent = currentSlide + 1;
+        }
+        document.getElementById('next-btn').addEventListener('click', () => { currentSlide++; showSlide(currentSlide); });
+        document.getElementById('prev-btn').addEventListener('click', () => { currentSlide--; showSlide(currentSlide); });
+
+        // --- LIGHTBOX ---
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        let currentLbIndex = 0;
+
+        function getVisible() {
+            return [...galleryItems].filter(i => !i.classList.contains('hide'));
+        }
+
+        galleryItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const visible = getVisible();
+                currentLbIndex = visible.indexOf(item);
+                lightboxImg.src = item.querySelector('img').src;
+                lightbox.classList.add('show');
+            });
+        });
+        slides.forEach(slide => {
+            slide.addEventListener('click', () => {
+                const img = slide.querySelector('img');
+                if (img) { lightboxImg.src = img.src; lightbox.classList.add('show'); }
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.classList.remove('show');
+            setTimeout(() => { lightboxImg.src = ''; }, 300);
+        }
+        document.querySelector('.lightbox-close').addEventListener('click', closeLightbox);
+        lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
+        document.querySelector('.lightbox-prev').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const v = getVisible();
+            currentLbIndex = (currentLbIndex - 1 + v.length) % v.length;
+            lightboxImg.src = v[currentLbIndex].querySelector('img').src;
+        });
+        document.querySelector('.lightbox-next').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const v = getVisible();
+            currentLbIndex = (currentLbIndex + 1) % v.length;
+            lightboxImg.src = v[currentLbIndex].querySelector('img').src;
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('show')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') document.querySelector('.lightbox-next').click();
+            if (e.key === 'ArrowLeft') document.querySelector('.lightbox-prev').click();
+        });
+    });
+    </script>
+</body>
+</html>
