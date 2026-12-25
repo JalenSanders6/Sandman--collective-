@@ -288,7 +288,7 @@
         }
 
         .hero-image-wrap {
-            flex: 1;
+            flex: 0 1 400px; margin: 0 auto;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -297,7 +297,7 @@
             animation: heroIn 1s var(--ease) 0.5s forwards;
         }
         .hero-image-wrap .hero-img {
-            width: 400px;
+            width: 100%;
             max-width: 100%;
             aspect-ratio: 3/4;
             object-fit: cover; display: block;
@@ -307,7 +307,7 @@
         .hero-image-wrap::before {
             content: ''; position: absolute;
             top: -1px; bottom: -1px;
-            left: calc(50% - 201px); right: calc(50% - 201px);
+            left: -1px; right: -1px;
             border: 1px solid #222;
             z-index: 0; transition: border-color 0.4s;
             pointer-events: none;
@@ -321,7 +321,7 @@
         }
         .hero-image-wrap::after {
             content: 'LA / OC';
-            position: absolute; bottom: -12px; right: calc(50% - 212px);
+            position: absolute; bottom: -12px; right: -12px;
             background: var(--red); color: #fff;
             font-family: var(--font-sans);
             font-size: 0.6rem; font-weight: 500;
@@ -730,7 +730,7 @@
 
     <!-- HEADER -->
     <header class="site-header" id="site-header">
-        <div class="brand-logo" id="brand-logo">Sandman <span>Collective</span></div>
+        <div class="brand-logo" id="brand-logo">Kazuo <span>Collective</span></div>
         <div class="header-right">
             <a class="nav-link" id="link-contact">Contact</a>
             <button class="hamburger-btn" id="hamburger-btn">
@@ -746,7 +746,7 @@
         <a class="sidebar-link" id="link-home">Home <span class="sidebar-arrow">→</span></a>
         <a class="sidebar-link" id="link-photos">Gallery <span class="sidebar-arrow">→</span></a>
         <a class="sidebar-link" id="link-portfolio">UGC Portfolio <span class="sidebar-arrow">→</span></a>
-        <a class="sidebar-link" id="link-apparel">Kazuo <span class="sidebar-arrow">→</span></a>
+        <a class="sidebar-link" id="link-apparel">Apparel <span class="sidebar-arrow">→</span></a>
     </nav>
 
     <!-- HOME VIEW -->
@@ -934,7 +934,7 @@
         <footer id="footer">
             <div class="footer-grid">
                 <div>
-                    <div class="footer-brand">Sandman <span>Collective</span></div>
+                    <div class="footer-brand">Kazuo <span>Collective</span></div>
                     <p class="footer-tagline">Photographer · Model · Lifestyle & Fashion Content Creator.<br>Based in Los Angeles / Orange County.</p>
                 </div>
                 <div>
