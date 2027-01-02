@@ -226,9 +226,10 @@
 
         .hero-eyebrow {
             font-family: var(--font-sans);
-            font-size: 0.8rem; font-weight: 500;
-            letter-spacing: 4px; text-transform: uppercase;
+            font-size: clamp(0.55rem, 2.3vw, 0.8rem); font-weight: 500;
+            letter-spacing: clamp(1px, 0.25vw, 4px); text-transform: uppercase;
             color: var(--red);
+            white-space: nowrap;
             margin-bottom: 18px;
             opacity: 0; transform: translateY(16px);
             animation: heroIn 0.8s var(--ease) 0.3s forwards;
@@ -283,7 +284,7 @@
         .hero-quote-attr {
             font-family: var(--font-sans);
             font-size: 0.72rem; letter-spacing: 2px;
-            text-transform: uppercase; color: #555;
+            text-transform: uppercase; color: #aaa;
             margin-top: 8px;
         }
 
@@ -324,7 +325,7 @@
             position: absolute; bottom: -12px; right: -12px;
             background: var(--red); color: #fff;
             font-family: var(--font-sans);
-            font-size: 0.6rem; font-weight: 500;
+            font-size: 0.7rem; font-weight: 500;
             letter-spacing: 3px; text-transform: uppercase;
             padding: 8px 14px; z-index: 2;
         }
@@ -344,8 +345,8 @@
         }
         .stat-label {
             font-family: var(--font-sans);
-            font-size: 0.58rem; font-weight: 500;
-            letter-spacing: 3px; text-transform: uppercase; color: #555;
+            font-size: 0.7rem; font-weight: 500;
+            letter-spacing: 3px; text-transform: uppercase; color: #aaa;
         }
 
         /* --- GALLERY HEADING --- */
@@ -385,9 +386,9 @@
         .filter-btn {
             background: none; border: none; border-bottom: 2px solid transparent;
             font-family: var(--font-sans);
-            font-size: 0.68rem; font-weight: 500;
+            font-size: 0.7rem; font-weight: 500;
             letter-spacing: 2px; text-transform: uppercase;
-            color: #555;
+            color: #aaa;
             padding: 20px 20px;
             cursor: pointer;
             transition: color 0.3s, border-color 0.3s;
@@ -415,12 +416,12 @@
         }
         .gallery-count {
             font-family: var(--font-sans);
-            font-size: 0.62rem; font-weight: 500;
-            letter-spacing: 3px; text-transform: uppercase; color: #444;
+            font-size: 0.7rem; font-weight: 500;
+            letter-spacing: 3px; text-transform: uppercase; color: #999;
         }
         .camera-info {
             font-family: var(--font-sans);
-            font-size: 0.62rem; letter-spacing: 1px; color: #2e2e2e; font-style: italic;
+            font-size: 0.7rem; letter-spacing: 1px; color: #999; font-style: italic;
         }
 
         /* --- GALLERY GRID --- */
@@ -467,9 +468,9 @@
 
         .overlay-view {
             font-family: var(--font-sans);
-            font-size: 0.58rem; font-weight: 500;
+            font-size: 0.7rem; font-weight: 500;
             letter-spacing: 4px; text-transform: uppercase;
-            color: rgba(255,255,255,0.45);
+            color: rgba(255,255,255,0.75);
             margin-bottom: 5px;
             transform: translateY(8px); transition: transform 0.38s var(--ease);
         }
@@ -485,9 +486,9 @@
         .gallery-item:hover .item-category { transform: translateY(0); }
         .item-camera {
             font-family: var(--font-sans);
-            font-size: 0.6rem; font-weight: 400;
+            font-size: 0.7rem; font-weight: 400;
             letter-spacing: 1.5px; text-transform: uppercase;
-            color: rgba(255,255,255,0.45);
+            color: rgba(255,255,255,0.75);
             margin-top: 3px;
             transform: translateY(8px);
             transition: transform 0.38s var(--ease) 0.08s;
@@ -524,9 +525,9 @@
         .modeling-subnav-btn {
             flex: 1; background: none; border: none;
             font-family: var(--font-sans);
-            font-size: 0.62rem; font-weight: 500;
+            font-size: 0.7rem; font-weight: 500;
             letter-spacing: 3px; text-transform: uppercase;
-            color: #555; padding: 14px 10px;
+            color: #aaa; padding: 14px 10px;
             cursor: pointer; transition: color 0.3s, background 0.3s;
             border-right: 1px solid #222;
         }
@@ -552,15 +553,15 @@
             border: 1px dashed #222;
             display: flex; flex-direction: column;
             align-items: center; justify-content: center;
-            gap: 10px; color: #2e2e2e;
+            gap: 10px; color: #999;
             transition: border-color 0.3s, color 0.3s;
             cursor: default;
         }
-        .digital-placeholder:hover { border-color: #444; color: #444; }
+        .digital-placeholder:hover { border-color: #444; color: #ccc; }
         .digital-placeholder-icon { font-size: 1.6rem; opacity: 0.4; }
         .digital-placeholder-label {
             font-family: var(--font-sans);
-            font-size: 0.55rem; letter-spacing: 3px;
+            font-size: 0.7rem; letter-spacing: 3px;
             text-transform: uppercase;
         }
         @media (max-width: 600px) { .digitals-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -593,8 +594,8 @@
         .carousel-counter {
             text-align: center; margin-top: 14px;
             font-family: var(--font-sans);
-            font-size: 0.62rem; letter-spacing: 3px;
-            color: #444; text-transform: uppercase;
+            font-size: 0.7rem; letter-spacing: 3px;
+            color: #999; text-transform: uppercase;
         }
         .carousel-counter span { color: var(--yellow); }
 
@@ -613,8 +614,8 @@
         }
         .page-subtitle {
             font-family: var(--font-sans);
-            font-size: 0.65rem; letter-spacing: 4px;
-            text-transform: uppercase; color: #444;
+            font-size: 0.7rem; letter-spacing: 4px;
+            text-transform: uppercase; color: #999;
             text-align: center; margin-bottom: 60px;
         }
         .canva-embed-wrapper { margin: 0 -6%; padding: 0; }
@@ -625,7 +626,7 @@
         }
         .canva-placeholder-msg {
             margin-top: 16px; font-family: var(--font-sans);
-            font-size: 0.75rem; color: #333; font-style: italic; text-align: center;
+            font-size: 0.75rem; color: #999; font-style: italic; text-align: center;
         }
 
         /* --- LIGHTBOX --- */
@@ -651,7 +652,7 @@
         .lightbox-close:hover { color: var(--red); }
         .lightbox-nav {
             position: absolute; top: 50%; transform: translateY(-50%);
-            color: rgba(255,255,255,0.35); font-size: 2rem; cursor: pointer;
+            color: rgba(255,255,255,0.6); font-size: 2rem; cursor: pointer;
             padding: 20px; transition: color 0.2s;
             font-family: var(--font-sans); user-select: none;
         }
@@ -670,9 +671,9 @@
         }
         .footer-col-title {
             font-family: var(--font-sans);
-            font-size: 0.58rem; font-weight: 500;
+            font-size: 0.7rem; font-weight: 500;
             letter-spacing: 3px; text-transform: uppercase;
-            color: #3a3a3a; margin-bottom: 20px;
+            color: #999; margin-bottom: 20px;
         }
         .footer-brand {
             font-family: var(--font-serif);
@@ -683,7 +684,7 @@
         .footer-brand span { color: var(--yellow); }
         .footer-tagline {
             font-family: var(--font-sans);
-            font-size: 0.75rem; color: #3a3a3a; line-height: 1.8;
+            font-size: 0.75rem; color: #999; line-height: 1.8;
         }
         .footer-link {
             display: block; font-family: var(--font-serif);
@@ -698,8 +699,8 @@
         }
         .footer-copy {
             font-family: var(--font-sans);
-            font-size: 0.6rem; letter-spacing: 2px;
-            color: #2e2e2e; text-transform: uppercase;
+            font-size: 0.7rem; letter-spacing: 2px;
+            color: #999; text-transform: uppercase;
         }
         .footer-copy span { color: var(--red); }
 
