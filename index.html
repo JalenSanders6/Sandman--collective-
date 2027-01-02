@@ -249,17 +249,14 @@
         }
 
         /* Name divider */
-        .hero-divider {
+        .hero-divider { padding-top: 8px;
             display: flex; align-items: center; gap: 14px;
             margin-bottom: 22px;
             opacity: 0; animation: heroIn 0.8s var(--ease) 0.58s forwards;
         }
         .hero-divider-line { flex: 1; height: 1px; background: linear-gradient(to right, transparent, #555); }
         .hero-divider-line.right { background: linear-gradient(to left, transparent, #555); }
-        .hero-divider-center { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-        .hero-divider-dash { width: 18px; height: 1px; background: #555; }
-        .hero-divider-diamond { width: 7px; height: 7px; background: var(--red); transform: rotate(45deg); flex-shrink: 0; }
-        .hero-divider-diamond.sm { width: 4px; height: 4px; background: #666; }
+        .hero-divider-center { display: flex; flex-shrink: 0; transform: translateY(-8px); }
 
         .hero-bio {
             font-family: var(--font-serif);
@@ -761,11 +758,7 @@
                 <div class="hero-divider">
                     <div class="hero-divider-line"></div>
                     <div class="hero-divider-center">
-                        <div class="hero-divider-diamond sm"></div>
-                        <div class="hero-divider-dash"></div>
-                        <div class="hero-divider-diamond"></div>
-                        <div class="hero-divider-dash"></div>
-                        <div class="hero-divider-diamond sm"></div>
+                        <svg width="32" height="16" viewBox="0 0 32 16" aria-hidden="true"><path fill="#E63946" d="M0 16 A16 16 0 0 1 32 16 Z"/></svg>
                     </div>
                     <div class="hero-divider-line right"></div>
                 </div>
